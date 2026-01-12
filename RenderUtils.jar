@@ -1,0 +1,38 @@
+package com.eragosclient.util;
+
+import net.minecraft.client.font.TextRenderer;
+import net.minecraft.client.gui.DrawContext;
+
+public class RenderUtils {
+    
+    public static void renderCustomBackground(DrawContext context, int width, int height) {
+        // Dark gradient rendern
+        int topColor = 0xFF0A0E1A; 
+        int bottomColor = 0xFF0F1419; 
+        
+        // Kein plan mehr warum das hier ist xD
+        context.fillGradient(0, 0, width, height, topColor, bottomColor);
+        
+        // Glow Yippie :D
+        drawGlow(context, width / 4, height / 4, 100, 0x30A855F7);
+        drawGlow(context, width * 3 / 4, height * 3 / 4, 150, 0x2000D4FF);
+    }
+
+    public static void drawGlow(DrawContext context, int x, int y, int radius, int color) {
+        for (int i = 0; i < 10; i++) {
+            int r = radius + (i * 5);
+            int alpha = (color >> 24) & 0xFF;
+            int finalAlpha = alpha / (i + 1);
+            int finalColor = (finalAlpha << 24) | (color & 0x00FFFFFF);
+            context.fill(x - r/2, y - r/2, x + r/2, y + r/2, finalColor);
+        }
+    }
+    
+    public static void drawBranding(DrawContext context, TextRenderer textRenderer, int width, int height) {
+        String logoText = "ERAGOS";
+        context.drawTextWithShadow(textRenderer, logoText, 10, 10, 0xA855F7);
+        
+        String clientText = "v1.0.0";
+        context.drawTextWithShadow(textRenderer, clientText, 10, 10 + 12, 0x8891A0);
+    }
+}
